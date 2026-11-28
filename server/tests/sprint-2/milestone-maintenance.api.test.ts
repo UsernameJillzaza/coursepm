@@ -215,6 +215,21 @@ describe('POST /api/milestones/:id/extensions (FR-13, BR-11)', () => {
   })
 })
 
+describe('#93: extension reason length in code points (DeadlineExtension CHECK)', () => {
+  it('2 emoji → 400 fields.reason and nothing stored (was 500); 3 emoji → 201', async () => {
+    const m = await milestone()
+    const at = hours(96).toISOString()
+    const short = await asSup1.post(`/api/milestones/${m.id}/extensions`).send({ newDeadline: at, reason: '😀😀' })
+    expect(short.status).toBe(400)
+    expect(short.body.error.code).toBe('VALIDATION_ERROR')
+    expect(short.body.error.fields).toHaveProperty('reason')
+    expect(await extensions(m.id)).toBe(0)
+    const ok = await asSup1.post(`/api/milestones/${m.id}/extensions`).send({ newDeadline: at, reason: '😀😀😀' })
+    expect(ok.status).toBe(201)
+    expect(await extensions(m.id)).toBe(1)
+  })
+})
+
 describe('POST /api/milestones/:id/close (FR-12 close early)', () => {
   it('TEST-08-10 (AC-08-8): close stops submissions first; repeats get MILESTONE_CLOSED; feedback still works', async () => {
     const m = await milestone()

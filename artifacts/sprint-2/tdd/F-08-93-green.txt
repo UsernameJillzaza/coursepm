@@ -1,0 +1,22 @@
+# #93 GREEN + server regression — 2026-11-29 03:16 ICT
+# Code under test: b4a4bd0 (fix on top of the RED commit 906b78f). Command: cd server; npx vitest run (whole server suite); npm run build
+# Summary: 387 passed / 0 failed / 0 skipped (28 files) incl. the 3 #93 cases; server build OK. Client and E2E not re-run: the change is server-side only (rules/text.ts, rules/milestone.ts).
+
+
+ RUN  v4.1.12 <repo>/server
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "coursepm_f10_test", schema "public" at "localhost:5432"
+
+10 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+
+ Test Files  28 passed (28)
+      Tests  387 passed (387)
+   Start at  03:15:19
+   Duration  41.49s (transform 763ms, setup 0ms, import 6.36s, tests 27.50s, environment 2ms)
+

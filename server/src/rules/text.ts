@@ -16,3 +16,9 @@ export function hasSingleLineControl(text: string): boolean {
 export function hasMultiLineControl(text: string): boolean {
   return MULTI_LINE_CONTROL.test(text)
 }
+
+// Length as PostgreSQL's char_length counts it (code points), so a rule in code
+// and the matching DB CHECK agree: '😀' is 1 here but 2 in String.length (#93).
+export function charLength(text: string): number {
+  return [...text].length
+}
