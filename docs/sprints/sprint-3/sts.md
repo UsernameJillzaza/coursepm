@@ -1,11 +1,11 @@
 # Sprint 3 — Software Test Specification (STS)
 
-Version 0.3 · 2026-11-29 (PR #90 review: code-point reason cases, TEST-11-05 responses, TEST-11-09 note) · 0.2 2026-11-28 (F-11 results, Issue #81) · 0.1 2026-11-28 · Issue #73. Levels, fixtures and commands as in the
+Version 0.4 · 2026-11-29 (release-candidate regression on `2cdde4a`) · 0.3 2026-11-29 (PR #90 review: code-point reason cases, TEST-11-05 responses, TEST-11-09 note) · 0.2 2026-11-28 (F-11 results, Issue #81) · 0.1 2026-11-28 · Issue #73. Levels, fixtures and commands as in the
 [Sprint 1 STS](../sprint-1/sts.md): **U** unit · **I** API/database integration · **C** UI
 component · **E** end-to-end · **B** build/configuration. Preconditions with past deadlines,
 revisions, feedback, extensions and scores are inserted directly through Prisma in the test setup.
 
-**Status: Planned unless a row says otherwise.** F-11 rows were first run in Issue #81 on code commit `3b94df1` (branch run before `sprint3-staging` existed). After the merge with `sprint3-staging` (`4bd55e2`) and the PR #90 review fix, all F-11 rows were re-run in the full suite on `187ec80`, whose application code is that of `a7ec3ee`; logs in `artifacts/sprint-3/tdd/F-11-*.txt`. The **Actual test** and **Result** columns are filled in from the
+**Status: Planned unless a row says otherwise.** F-11 rows were first run in Issue #81 on code commit `3b94df1` (branch run before `sprint3-staging` existed). After the merge with `sprint3-staging` (`4bd55e2`) and the PR #90 review fix, all F-11 rows were re-run in the full suite on `187ec80`, whose application code is that of `a7ec3ee`; logs in `artifacts/sprint-3/tdd/F-11-*.txt`. The whole suite was re-run on `2cdde4a` (`sprint3-staging` after PR #94, the release candidate for `v0.4.0-rc.1`) on a fresh development database: server 387/387, client 110/110, server type-check and both builds OK, Playwright 6/6; log `artifacts/sprint-3/tdd/S3-release-regression.txt`. Every F-11 row passed again in that run. F-12 is not built yet, so its rows stay Planned. The **Actual test** and **Result** columns are filled in from the
 run on the release that contains the feature. A row only says Pass after that test has run and
 passed on the named commit.
 
