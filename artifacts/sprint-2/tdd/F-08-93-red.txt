@@ -44,10 +44,10 @@ Database error. Code: `23514`. Message: `new row for relation "DeadlineExtension
   meta: {
     modelName: 'DeadlineExtension',
     driverAdapterError: DriverAdapterError: new row for relation "DeadlineExtension" violates check constraint "DeadlineExtension_reason_check"
-        at PgTransaction.onError (file:///D:/Claude%20Projects/coursepm-fix93/server/node_modules/@prisma/adapter-pg/dist/index.mjs:666:11)
-        at PgTransaction.performIO (file:///D:/Claude%20Projects/coursepm-fix93/server/node_modules/@prisma/adapter-pg/dist/index.mjs:661:12)
+        at PgTransaction.onError (<repo>/server/node_modules/@prisma/adapter-pg/dist/index.mjs:666:11)
+        at PgTransaction.performIO (<repo>/server/node_modules/@prisma/adapter-pg/dist/index.mjs:661:12)
         at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-        at async PgTransaction.queryRaw (file:///D:/Claude%20Projects/coursepm-fix93/server/node_modules/@prisma/adapter-pg/dist/index.mjs:595:30)
+        at async PgTransaction.queryRaw (<repo>/server/node_modules/@prisma/adapter-pg/dist/index.mjs:595:30)
         at async <repo>\server\node_modules\@prisma\client\runtime\client.js:11:70479
         at async e.interpretNode (<repo>\server\node_modules\@prisma\client\runtime\client.js:11:70920)
         at async e.interpretNode (<repo>\server\node_modules\@prisma\client\runtime\client.js:11:69631)

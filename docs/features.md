@@ -1,6 +1,6 @@
 # CoursePM — Feature inventory
 
-Version 0.1 · 2026-11-15 · requirement IDs refer to [srs.md](srs.md).
+Version 0.2 · 2026-11-29 (F-05 gains the CHG-01 feedback rule, Issue #74; F-08, F-10 and F-11 link D-06, D-09, D-10 and F-08, Issue #73) · 0.1 2026-11-15 · requirement IDs refer to [srs.md](srs.md).
 
 | ID | Feature / responsibility | Description | Requirements | Depends on | Sprint |
 | --- | --- | --- | --- | --- | --- |

@@ -7,6 +7,9 @@ CPE334 group project (theme 6), team TH-042_P6. Student teams submit milestone w
 - [System-Level SDS](docs/system-sds.md) · [Three-sprint plan](docs/sprints/plan.md)
 - Sprint 1: [feature contracts, STS, Definition of Done, Issue plan](docs/sprints/sprint-1/) · [release notes (v0.1.0)](docs/sprints/sprint-1/release-notes.md)
 - Sprint 1 evidence: [release-candidate test run](artifacts/sprint-1/test-runs/sprint1-release-run.txt) · [screenshots](artifacts/sprint-1/screenshots/) · [TDD logs](artifacts/sprint-1/tdd/)
+- Sprint 2: [plan](docs/sprints/sprint-2/plan.md) · [feature contracts F-07 to F-10 and STS](docs/sprints/sprint-2/) · evidence: [screenshots](artifacts/sprint-2/screenshots/) · [TDD logs](artifacts/sprint-2/tdd/) · [NFR-08 measurement](artifacts/sprint-2/perf/)
+- Sprint 3: [feature contracts F-11, F-12 and STS](docs/sprints/sprint-3/) · evidence: [TDD logs and the release-candidate regression](artifacts/sprint-3/tdd/)
+- Labs: [Lab 5 deployment](docs/labs/lab-05/deployment.md) · [Lab 6 triage](docs/labs/lab-06/triage.md) · [Lab 7 change request CHG-01](docs/labs/lab-07/change-request.md) · evidence in [artifacts/lab-06](artifacts/lab-06/) and [artifacts/lab-07](artifacts/lab-07/)
 
 ## Requirements
 Node.js 24, PostgreSQL 18 running locally, Microsoft Edge (used by the Playwright tests).

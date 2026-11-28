@@ -1,6 +1,6 @@
 # Lab 7 — Change request CHG-01: resubmit only after feedback
 
-Version 1.0 · 2026-11-28 · Issue: #74 · Status: **proposed, waiting for team approval**
+Version 1.1 · 2026-11-29 (status, RED CI run) · 1.0 2026-11-28 · Issue: #74 · Status: **approved and released** (approved by Jakkarin on Issue #74 on 2026-11-28; implemented in PR #84; released in `v0.3.0`, PR #87, merge commit `9ec23c3`)
 
 | Field | Value |
 | --- | --- |
@@ -143,7 +143,7 @@ No other test is removed, weakened or skipped.
 
 **Implementation record (PR B, `maintenance/74-feedback-gate`):** RED `29c75e6` on the unchanged
 code `cf90f2c` (`artifacts/lab-07/tdd/red.txt`: server 6 failed, client 2 failed, E2E-02 failed, all
-assertion failures) → `9a21a3e` server rule + `awaitingFeedback` → `7efaf4e` UI → GREEN and
+assertion failures; CI recorded the failing run on the PR: [46158286413](https://github.com/UsernameJillzaza/coursepm/actions/runs/46158286413), `test-and-docker` failed on `29c75e6`) → `9a21a3e` server rule + `awaitingFeedback` → `7efaf4e` UI → GREEN and
 regression on `7efaf4e` (`green.txt`, `regression.txt`: server 193/193, client 45/45, E2E 3/3).
 Screenshots: `artifacts/lab-07/screenshots/chg01-*.png`.
 
