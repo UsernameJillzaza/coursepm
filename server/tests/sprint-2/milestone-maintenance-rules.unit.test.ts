@@ -60,6 +60,18 @@ describe('TEST-08-07 (AC-08-6): validateExtension', () => {
     expect(validateExtension({ newDeadline: nd, reason: '  abc  ' }, now)).toMatchObject({ ok: true, value: { reason: 'abc' } })
     expect(validateExtension({ newDeadline: nd, reason: 'x'.repeat(500) }, now)).toMatchObject({ ok: true })
   })
+
+  // #93: the DB CHECK counts code points (char_length), so the code must too.
+  // '😀' is 1 code point but 2 UTF-16 units (String.length).
+  it('#93: counts the reason in code points, as the DeadlineExtension CHECK does', () => {
+    const nd = '2026-12-09T10:00:00Z'
+    for (const reason of ['😀😀', '😀'.repeat(501)]) {
+      expect(validateExtension({ newDeadline: nd, reason }, now)).toEqual({ ok: false, fields: { reason: expect.any(String) } })
+    }
+    for (const reason of ['😀😀😀', '😀'.repeat(500)]) {
+      expect(validateExtension({ newDeadline: nd, reason }, now)).toMatchObject({ ok: true, value: { reason } })
+    }
+  })
 })
 
 describe('validateCloseReason (AC-08-8)', () => {
@@ -69,6 +81,11 @@ describe('validateCloseReason (AC-08-8)', () => {
     expect(validateCloseReason({ reason: ' Done early ' })).toEqual({ ok: true, reason: 'Done early' })
     expect(validateCloseReason({ reason: 'x'.repeat(501) })).toEqual({ ok: false, fields: { reason: expect.any(String) } })
     expect(validateCloseReason({ reason: 'a\u0000b' })).toEqual({ ok: false, fields: { reason: expect.any(String) } })
+  })
+
+  it('#93: counts the close reason in code points, as the MilestoneChange CHECK does', () => {
+    expect(validateCloseReason({ reason: '😀'.repeat(500) })).toEqual({ ok: true, reason: '😀'.repeat(500) })
+    expect(validateCloseReason({ reason: '😀'.repeat(501) })).toEqual({ ok: false, fields: { reason: expect.any(String) } })
   })
 })
 
