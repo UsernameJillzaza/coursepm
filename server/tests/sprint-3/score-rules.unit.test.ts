@@ -38,6 +38,11 @@ describe('TEST-11-01 (AC-11-5): validateScoreInput', () => {
     expect(validateScoreInput({ score: 70, reason: 'r'.repeat(501) })).toEqual({ ok: false, fields: { reason: REASON_MESSAGE } })
   })
 
+  it('counts the reason in code points, as char_length in the CHECK does: 500 emoji accepted, 501 not', () => {
+    expect(validateScoreInput({ score: 70, reason: '😀'.repeat(500) })).toEqual({ ok: true, value: { score: 70, reason: '😀'.repeat(500) } })
+    expect(validateScoreInput({ score: 70, reason: '😀'.repeat(501) })).toEqual({ ok: false, fields: { reason: REASON_MESSAGE } })
+  })
+
   it('a reason with a NUL or another control character is rejected; tab and line breaks are allowed', () => {
     expect(validateScoreInput({ score: 70, reason: `Regraded${NUL}` })).toEqual({ ok: false, fields: { reason: REASON_MESSAGE } })
     expect(validateScoreInput({ score: 70, reason: 'line one\nline\ttwo' })).toEqual({ ok: true, value: { score: 70, reason: 'line one\nline\ttwo' } })
@@ -77,6 +82,11 @@ describe('TEST-11-02 (AC-11-4, AC-11-5): checkScoreChange', () => {
     expect(checkScoreChange(released, { score: 70, reason: 'ab' })).toEqual({ ok: false, fields: { reason: REASON_REQUIRED } })
     expect(checkScoreChange(released, { score: 70, reason: 'abc' })).toEqual({ ok: true })
     expect(checkScoreChange(released, { score: 70, reason: 'r'.repeat(500) })).toEqual({ ok: true })
+  })
+
+  it('after release, 2 emoji (4 UTF-16 units) → fields.reason; 3 emoji → ok', () => {
+    expect(checkScoreChange(released, { score: 70, reason: '😀😀' })).toEqual({ ok: false, fields: { reason: REASON_REQUIRED } })
+    expect(checkScoreChange(released, { score: 70, reason: '😀😀😀' })).toEqual({ ok: true })
   })
 })
 

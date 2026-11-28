@@ -165,6 +165,22 @@ describe('TEST-11-07 (AC-11-4): a released score changes only with a reason', ()
     expect((await put(sup1, m.id, { score: 52, reason: 'r'.repeat(500) })).status).toBe(200)
   })
 
+  it('a reason is counted in code points, as in the database CHECK: 2 or 501 emoji → 400 and nothing stored; 3 and 500 → 200', async () => {
+    const m = await milestone()
+    await put(sup1, m.id, { score: 50 })
+    await release(sup1, m.id)
+    const before = await changeCount(m.id)
+    for (const n of [2, 501]) {
+      const res = await put(sup1, m.id, { score: 60, reason: '😀'.repeat(n) })
+      expect({ n, status: res.status, fields: Object.keys(res.body.error?.fields ?? {}) }).toEqual({ n, status: 400, fields: ['reason'] })
+      expect(res.body.error.code).toBe('VALIDATION_ERROR')
+    }
+    expect(await storedScore(m.id)).toBe(50)
+    expect(await changeCount(m.id)).toBe(before)
+    expect((await put(sup1, m.id, { score: 60, reason: '😀😀😀' })).status).toBe(200)
+    expect((await put(sup1, m.id, { score: 61, reason: '😀'.repeat(500) })).status).toBe(200)
+  })
+
   it('the released reason message is the documented one', async () => {
     const m = await milestone()
     await put(sup1, m.id, { score: 50 })
