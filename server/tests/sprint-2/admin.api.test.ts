@@ -9,8 +9,8 @@ import { cleanupUsers, createUser, DEMO_PASSWORD, loginAgent, type TestUser } fr
 
 // F-09 Course administration (FR-14, BR-01, NFR-02, NFR-04), API level.
 // Sprint 2 STS TEST-09-01 … TEST-09-03, 09-05, 09-06, 09-08 … 09-10, 09-12, 09-13.
-// TEST-09-14 (AC-09-12, Sprint 2/3 routes) is at the end: the F-07, F-08 and
-// F-10 blocks run; the F-11 block stays todo until that feature is on the branch.
+// TEST-09-14 (AC-09-12, Sprint 2/3 routes) is at the end: the F-07, F-08,
+// F-10 and F-11 blocks run.
 
 const FORBIDDEN = { error: { code: 'FORBIDDEN', message: 'Only a course administrator can do this.' } }
 const tag = () => randomBytes(4).toString('hex')
@@ -494,5 +494,21 @@ describe('TEST-09-14 (AC-09-12): an admin gets 404 on the Sprint 2/3 routes', ()
       expect(res.text).not.toContain(name)
     }
   })
-  it.todo('F-11: GET and PUT /api/milestones/:id/score, POST …/score/release → 404, nothing stored')
+  // F-11 block: enabled with F-11 (#81).
+  it('F-11: GET and PUT /api/milestones/:id/score, POST …/score/release → 404, nothing stored', async () => {
+    const title = `Admin score ${tag()}`
+    const { milestone } = await milestoneWithReviewedRevision(title, a1)
+    const agent = await loginAgent(admin)
+    const calls = [
+      await agent.get(`/api/milestones/${milestone.id}/score`),
+      await agent.put(`/api/milestones/${milestone.id}/score`).send({ score: 80 }),
+      await agent.post(`/api/milestones/${milestone.id}/score/release`),
+    ]
+    for (const res of calls) {
+      expect(res.status).toBe(404)
+      expect(res.body).toEqual({ error: { code: 'NOT_FOUND', message: 'Milestone not found.' } })
+      expect(res.text).not.toContain(title)
+    }
+    expect(await prisma.milestoneScore.count({ where: { milestoneId: milestone.id } })).toBe(0)
+  })
 })
