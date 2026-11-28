@@ -60,3 +60,19 @@ RESULT: ALL PASS
 Note: a first re-check was run with the literal placeholder "N" instead of the milestone id and
 failed (404 / 0 rows) because no milestone "N" exists; it was re-run with id 4 above.
 Before the live run the script was dry-run against a local throw-away database (not production).
+That local run was on feature/81-scoring before F-10 was merged into it, so its F-10 board check
+got 404 and the run reported FAILED; every other check passed. F-10 passed in the live run above.
+
+Addendum 2026-11-29 (02:43-02:46 ICT)
+  Image: both digests come from the same build in run 46177303923. sha256:6f2a8d94... is the pushed
+  OCI index ("exporting manifest list"). Cloud Run records its image manifest on coursepm-00009-ctb:
+  sha256:3aa968b3795178814c2313ce8d7ff262c17eab169b5cd041e7bc02fb5f0e590c ("exporting manifest").
+  Tag: lab7-v030 was added to coursepm-00009-ctb, so v0.3.0 keeps a URL after later releases:
+  https://lab7-v030---coursepm-7cxt6io2na-as.a.run.app
+    lab6-v021 health=200 ready=200 commit=a342ed5
+    lab7-v030 health=200 ready=200 commit=9ec23c3
+  At 2026-11-28 19:46:49 UTC, spec.traffic pins lab7-v030 to revisionName coursepm-00009-ctb.
+  status.traffic shows the tag on the LATEST entry (the same revision at that time), so the tag
+  is to be checked again after the next deploy.
+  Persistence: the re-check above used new sessions on the same revision; it is not evidence of
+  persistence across a restart or redeploy.

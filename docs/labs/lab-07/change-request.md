@@ -150,7 +150,8 @@ Screenshots: `artifacts/lab-07/screenshots/chg01-*.png`.
 **Deployment record (`v0.3.0`, S2-5 release PR #87):** merge commit `9ec23c3` → deploy run
 [46177303923](https://github.com/UsernameJillzaza/coursepm/actions/runs/46177303923) (CI, image, migrate
 job `coursepm-migrate-b4fmd`, deploy, smoke test: all passed) → image
-`sha256:6f2a8d94e99f4e297f6c0a365a401b0c67b27225e2b9f8770d51fcd2c19e4027` → revision
+`sha256:6f2a8d94e99f4e297f6c0a365a401b0c67b27225e2b9f8770d51fcd2c19e4027` (OCI index; Cloud Run records its image manifest
+`sha256:3aa968b3795178814c2313ce8d7ff262c17eab169b5cd041e7bc02fb5f0e590c`) → revision
 `coursepm-00009-ctb` serving 100 %. On the public URL (`artifacts/lab-07/deploy/live_check.py`, run
 2026-11-29):
 
@@ -161,7 +162,7 @@ job `coursepm-migrate-b4fmd`, deploy, smoke test: all passed) → image
 | Preserved scope: student reads another team; unassigned supervisor reads the milestone | 404, 404 |
 | Preserved role: student creates a milestone | 403 |
 | Sprint 2 spot checks: F-07 compare, F-08 extension / close / submit after close, F-09 admin and student 403, F-10 board | 200, 201 / 200 / 409 `MILESTONE_CLOSED`, 200 / 403, 200 |
-| Persistence: new sessions, same milestone (2 revisions, history, still closed) | pass |
+| Persistence: new sessions about a minute later on the same revision (2 revisions, history, still closed); not a restart or redeploy check | pass |
 | Lab 6 tag `lab6-v021` after the migrations | health 200, ready 200, bundle `a342ed5` |
 
 Log: `artifacts/lab-07/deploy/v030-post-deploy.txt`; screenshots: `v030-live-check.png`,
