@@ -85,6 +85,10 @@ describe('TEST-11-05 (AC-11-2): an unreleased score is in no student response', 
     await prisma.submission.create({
       data: { milestoneId: scored.id, teamId: alpha.id, revision: 1, title: 'Work v1', description: '', link: 'https://example.com/v1', submittedById: a1.id, submittedAt: new Date() },
     })
+    await prisma.submission.create({
+      data: { milestoneId: scored.id, teamId: alpha.id, revision: 2, title: 'Work v2', description: '', link: 'https://example.com/v2', submittedById: a1.id, submittedAt: new Date() },
+    })
+    await prisma.milestoneChange.create({ data: { milestoneId: scored.id, kind: 'EDIT', field: 'description', oldValue: '', newValue: 'Edited', changedById: sup1.id, changedAt: new Date() } })
     const agent = await loginAgent(a1)
     for (const id of [scored.id, unscored.id]) {
       const res = await agent.get(path(id))
@@ -97,6 +101,8 @@ describe('TEST-11-05 (AC-11-2): an unreleased score is in no student response', 
       await agent.get(`/api/teams/${alpha.id}/milestones`),
       await agent.get(`/api/milestones/${scored.id}/submissions`),
       await agent.get(`/api/teams/${alpha.id}/board`), // F-10
+      await agent.get(`/api/milestones/${scored.id}/compare?a=1&b=2`), // F-07
+      await agent.get(`/api/milestones/${scored.id}/history`), // F-08
     ]
     for (const res of bodies) {
       expect(res.status).toBe(200)
