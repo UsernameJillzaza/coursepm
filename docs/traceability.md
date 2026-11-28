@@ -1,6 +1,6 @@
 # CoursePM — Requirements traceability
 
-Version 0.1 · 2026-11-15. Requirement → feature → sprint → acceptance criteria → planned tests.
+Version 0.2 · 2026-11-29 (Sprint 2–3 AC, tests and results through the `2cdde4a` release-candidate run; CHG-01) · 0.1 2026-11-15. Requirement → feature → sprint → acceptance criteria → planned tests.
 AC and TEST IDs for Sprint 1 are defined in [sprints/sprint-1/](sprints/sprint-1/). Later-sprint rows
 have a feature and sprint now; their AC and tests are written when that sprint's contract is prepared.
 Sprint 2 and 3 rows for F-08, F-10 and F-12 were filled on 2026-11-28 (Issue #73) from
