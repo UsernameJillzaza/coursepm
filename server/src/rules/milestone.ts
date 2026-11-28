@@ -1,4 +1,4 @@
-import { hasMultiLineControl, hasSingleLineControl } from './text'
+import { hasMultiLineControl, hasSingleLineControl, charLength } from './text'
 
 export type ValidMilestone = {
   title: string
@@ -119,7 +119,9 @@ export function validateExtension(
   const newDeadline = parseFutureDate(body.newDeadline, now)
   if (!newDeadline) fields.newDeadline = 'New deadline must be a valid future date.'
   const reason = typeof body.reason === 'string' ? body.reason.trim() : ''
-  if (reason.length < REASON_MIN || reason.length > REASON_MAX) fields.reason = `Reason must be ${REASON_MIN}–${REASON_MAX} characters.`
+  // Counted in code points, as the DeadlineExtension CHECK (char_length) does (#93).
+  const length = charLength(reason)
+  if (length < REASON_MIN || length > REASON_MAX) fields.reason = `Reason must be ${REASON_MIN}–${REASON_MAX} characters.`
   else if (hasMultiLineControl(reason)) fields.reason = 'Reason must not contain control characters.'
   if (Object.keys(fields).length || !newDeadline) return { ok: false, fields }
   return { ok: true, value: { newDeadline, reason } }
@@ -131,7 +133,8 @@ export function validateCloseReason(input: unknown): { ok: true; reason: string 
   const raw = asBody(input).reason
   if (raw === undefined || raw === null) return { ok: true, reason: null }
   const reason = typeof raw === 'string' ? raw.trim() : null
-  if (reason === null || reason.length > REASON_MAX) return { ok: false, fields: { reason: `Reason must be at most ${REASON_MAX} characters.` } }
+  // Counted in code points, as the MilestoneChange CHECK (char_length) does (#93).
+  if (reason === null || charLength(reason) > REASON_MAX) return { ok: false, fields: { reason: `Reason must be at most ${REASON_MAX} characters.` } }
   if (hasMultiLineControl(reason)) return { ok: false, fields: { reason: 'Reason must not contain control characters.' } }
   return { ok: true, reason: reason.length ? reason : null }
 }

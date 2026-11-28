@@ -1,0 +1,45 @@
+# Sprint 3 release-candidate regression — 2cdde4a — 2026-11-29 03:47 ICT
+
+$ cd server; npx vitest run
+ Test Files  28 passed (28)
+      Tests  387 passed (387)
+   Duration  53.00s (transform 887ms, setup 0ms, import 8.95s, tests 28.01s, environment 2ms)
+exit 0 duration 55s
+
+$ cd server; npx tsc --noEmit
+exit 0 duration 2s
+
+$ cd server; npm run build
+> prisma generate && tsc
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 100ms
+exit 0 duration 2s
+
+$ cd client; npx vitest run
+ Test Files  13 passed (13)
+      Tests  110 passed (110)
+   Duration  9.61s (transform 4.76s, setup 18.49s, import 11.11s, tests 19.78s, environment 47.17s)
+exit 0 duration 12s
+
+$ cd client; npm run build
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-BbRluUcX.css  230.30 kB │ gzip: 30.70 kB
+dist/assets/index-BkrkTqN8.js   313.17 kB │ gzip: 93.56 kB
+✓ built in 344ms
+exit 0 duration 4s
+
+$ npm ci   (worktree root; the first Playwright attempt stopped before any test with "Cannot find module '@playwright/test'" because the root dependencies were not installed in this worktree)
+exit 0
+
+$ npx playwright test --reporter=list   (ports 3000/5173 checked free first; both dev servers started by Playwright on the coursepm_s3rc development database; run at 2026-11-29 03:49 ICT)
+  ok 1 e2e\sprint-1\e2e-01-login-teams.spec.ts:8:1 › E2E-01: wrong password, login, own team only, reload keeps the session, logout (2.6s)
+  ok 2 e2e\sprint-1\e2e-02-03-journey.spec.ts:14:1 › E2E-02: milestone → submission (rejected link, revision 1, wait) → feedback → revision 2, limit → persisted result (5.5s)
+  ok 3 e2e\sprint-1\e2e-02-03-journey.spec.ts:99:1 › E2E-03: no New milestone control for a student; another team's page by URL shows "Team not found" (1.4s)
+  ok 4 e2e\sprint-2\e2e-07-compare-revisions.spec.ts:17:1 › TEST-07-08: submit → feedback → submit, then compare revisions 1 and 2 and reload (4.3s)
+  ok 5 e2e\sprint-2\e2e-08-milestone-maintenance.spec.ts:20:1 › TEST-08-15: edit → extension → close as Supervisor 1; A1 sees the badges, extended deadline and history (4.3s)
+  ok 6 e2e\sprint-2\e2e-10-progress-board.spec.ts:19:1 › TEST-10-08: a submission shows under Submitted, feedback under Feedback given after a reload (4.6s)
+  6 passed (28.0s)
+exit 0
+
+# After the run: git restore artifacts/sprint-1/screenshots/ artifacts/sprint-2/screenshots/ and the stray 05b-waiting-for-feedback.png deleted; only the three new F-07 screenshots (S2-07-compare-revisions.png, S2-07-compare-after-reload.png, S2-07-compare-375px.png) are kept.
+
+# Summary: server 387 passed / 0 failed / 0 skipped / 0 todo (28 files); client 110 passed / 0 failed / 0 skipped (13 files); server tsc, server build and client build exit 0; Playwright 6 passed / 0 failed / 0 skipped (E2E-01, E2E-02, E2E-03, TEST-07-08, TEST-08-15, TEST-10-08).

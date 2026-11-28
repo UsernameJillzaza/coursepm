@@ -1,0 +1,20 @@
+Issue #81 / PR #90 review item 1 (reason counted in UTF-16 units, CHECK in code points) RED run
+Code under test: 8cd849e + the new tests (committed next as test:)
+Command: cd server && npx vitest run tests/sprint-3 -t "code points|2 emoji"
+Date: 2026-11-29 02:54 (ICT)
+
+Database error. Code: `23514`. Message: `new row for relation "ScoreChange" violates check constraint "ScoreChange_after_release_check"`
+× a reason is counted in code points, as in the database CHECK: 2 or 501 emoji → 400 and nothing stored; 3 and 500 → 200 329ms
+× counts the reason in code points, as char_length in the CHECK does: 500 emoji accepted, 501 not 9ms
+× after release, 2 emoji (4 UTF-16 units) → fields.reason; 3 emoji → ok 1ms
+AssertionError: expected { ok: false, …(1) } to deeply equal { Object (ok, value) }
++   "fields": {
+AssertionError: expected { ok: true } to deeply equal { ok: false, …(1) }
+-   "fields": {
+AssertionError: expected { n: 2, status: 500, fields: [] } to deeply equal { n: 2, status: 400, …(1) }
+-   "fields": [
++   "fields": [],
+-   "status": 400,
++   "status": 500,
+Test Files  2 failed (2)
+Tests  3 failed | 37 skipped (40)
