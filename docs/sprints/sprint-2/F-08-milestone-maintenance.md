@@ -1,6 +1,6 @@
 # F-08 Milestone maintenance and deadline extension — feature contract
 
-Version 1.1 · 2026-11-28 (implementation notes: two migrations, Issue #77) · 1.0 2026-11-28 · Issue: #73 (contract); implementation: #77 ·
+Version 1.2 · 2026-11-29 (reason lengths in code points, defect #93) · 1.1 2026-11-28 (implementation notes: two migrations, Issue #77) · 1.0 2026-11-28 · Issue: #73 (contract); implementation: #77 ·
 Links: FR-12, FR-13, BR-04, BR-05, BR-06, BR-07, BR-11, D-03, D-05, D-06, D-09, NFR-02, NFR-05, NFR-08
 
 ## Purpose
@@ -71,6 +71,11 @@ one's new deadline: it gets 201 if it is still later, otherwise 400 `fields.newD
   reason } }` | `{ ok: false, fields }`: `newDeadline` ISO 8601 with a timezone and after `now`;
   `reason` trimmed 3–500 characters with no control characters other than tab, line feed and
   carriage return (`text.ts`). The comparison with the current deadline happens after the lock.
+- **Reason lengths are counted in Unicode code points** (defect #93, PR #94): the extension reason
+  (3–500) and the close reason (≤ 500) use `charLength()` in `server/src/rules/text.ts`, which counts
+  the way PostgreSQL `char_length` does in the `DeadlineExtension` and `MilestoneChange` CHECKs.
+  `String.length` counts UTF-16 units, so before the fix a reason of 2 emoji passed the code and
+  failed the CHECK with a 500 instead of a 400 `fields.reason`.
 - `checkCanSubmit` (F-05) gains an **optional** `closedAt?: Date | null` in `SubmitState` and
   `MILESTONE_CLOSED` in the `SubmitCheck` code union. **Combined rule order of `checkCanSubmit`** (the one place it is written for Sprint 2): closed
   (`MILESTONE_CLOSED`, F-08) → deadline (`DEADLINE_PASSED`, BR-06) → revision limit
