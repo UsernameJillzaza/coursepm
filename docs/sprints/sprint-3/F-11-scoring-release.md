@@ -1,6 +1,6 @@
 # F-11 Milestone scoring and release — feature contract
 
-Version 1.2 · 2026-11-28 (implementation notes, Issue #81; 1.1 BR-12 reason rule also in the database, PR #76 review; 1.0 same day) · Issue: #73 (contract); implementation: #81 (S3-1), the
+Version 1.3 · 2026-11-29 (reason counted in code points, button label, PR #90 review) · 1.2 2026-11-28 (implementation notes, Issue #81; 1.1 BR-12 reason rule also in the database, PR #76 review; 1.0 same day) · Issue: #73 (contract); implementation: #81 (S3-1), the
 Sprint 3 rule implemented for Deliverable 2 · Links: FR-16, BR-12, BR-02, BR-03, BR-09, NFR-02,
 NFR-10, D-03, D-05, **D-10** (answers Q-01) · Depends on: F-06 (assigned-supervisor rule), F-04
 (milestone) · Used by: F-12 (`score`, `score_released` export columns)
@@ -70,6 +70,8 @@ In `server/src/rules/score.ts`:
   present it is trimmed, at most 500 characters, with no control characters other than tab, line
   feed and carriage return (`hasMultiLineControl`, `rules/text.ts`) → otherwise `fields.reason`
   "Reason must be at most 500 characters.". An empty or all-space reason counts as no reason.
+  Reason lengths (3 and 500) are counted in Unicode code points, as `char_length` in the database
+  CHECKs does, so an emoji is one character in both.
 - `checkScoreChange(stored, value)` with `stored: { score, releasedAt } | null` → `{ ok: true }` |
   `{ ok: false, noChange: true }` | `{ ok: false, fields }`. Same value as stored → `noChange`
   (whatever the reason). Stored and released, and the reason missing or shorter than 3 characters →
@@ -80,7 +82,8 @@ In `server/src/rules/score.ts`:
 ## UI
 
 - **Milestone page, Supervisor:** a **Score** panel below the milestone header.
-  - Input "Score (0–100)", **Save**. Once released, a required "Reason for change" textarea appears
+  - Input "Score (0–100)", **Save score** (no reason field before release; the optional
+    reason there is API only). Once released, a required "Reason for change" textarea appears
     and its label says why. Field errors show under the inputs and keep the typed values;
     `NO_CHANGE` and 409 show in the standard alert.
   - Status line: "Not released" or "Released 29 Nov 10:00 by Dr. Supervisor One" (Bangkok time,

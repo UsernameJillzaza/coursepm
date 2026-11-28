@@ -1,0 +1,14 @@
+TEST-11-05 compare (F-07) and history (F-08) checks, PR #90 review item 2
+Base: a7ec3ee + the two new bodies. Each mutation is temporary and not committed; the test must fail.
+
+== MUTATION: compare.ts returns the stored score ==
+× A1 gets { score: null } for an unreleased and an unscored milestone, and no other response carries the value 405ms
+AssertionError: expected '{"score":87,"comparison":{"milestoneI…' not to match /"score"/
+Test Files  1 failed (1)
+Tests  1 failed | 14 skipped (15)
+
+== MUTATION: history returns the stored score ==
+× A1 gets { score: null } for an unreleased and an unscored milestone, and no other response carries the value 308ms
+AssertionError: expected '{"items":[{"kind":"EDIT","field":"des…' not to match /"score"/
+Test Files  1 failed (1)
+Tests  1 failed | 14 skipped (15)

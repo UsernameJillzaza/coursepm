@@ -12,6 +12,10 @@ export const REASON_REQUIRED = 'A reason (3–500 characters) is required to cha
 const REASON_MIN = 3
 const REASON_MAX = 500
 
+// Characters as PostgreSQL's char_length counts them (code points), so code and
+// CHECK agree: "😀" is 1 here but 2 in String.length.
+const charLength = (text: string) => [...text].length
+
 export type ScoreInput = { score: number; reason: string | null }
 
 // score: a JSON integer 0–100 ("85", 85.5, null, missing are rejected).
@@ -31,7 +35,7 @@ export function validateScoreInput(body: unknown): { ok: true; value: ScoreInput
     if (typeof raw !== 'string') fields.reason = REASON_MESSAGE
     else {
       const trimmed = raw.trim()
-      if (trimmed.length > REASON_MAX || hasMultiLineControl(trimmed)) fields.reason = REASON_MESSAGE
+      if (charLength(trimmed) > REASON_MAX || hasMultiLineControl(trimmed)) fields.reason = REASON_MESSAGE
       else reason = trimmed.length ? trimmed : null
     }
   }
@@ -48,7 +52,7 @@ export function checkScoreChange(
   value: ScoreInput,
 ): { ok: true } | { ok: false; noChange: true } | { ok: false; fields: FieldErrors } {
   if (stored && stored.score === value.score) return { ok: false, noChange: true }
-  if (stored?.releasedAt && (!value.reason || value.reason.length < REASON_MIN)) {
+  if (stored?.releasedAt && (!value.reason || charLength(value.reason) < REASON_MIN)) {
     return { ok: false, fields: { reason: REASON_REQUIRED } }
   }
   return { ok: true }

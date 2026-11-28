@@ -85,6 +85,10 @@ describe('TEST-11-05 (AC-11-2): an unreleased score is in no student response', 
     await prisma.submission.create({
       data: { milestoneId: scored.id, teamId: alpha.id, revision: 1, title: 'Work v1', description: '', link: 'https://example.com/v1', submittedById: a1.id, submittedAt: new Date() },
     })
+    await prisma.submission.create({
+      data: { milestoneId: scored.id, teamId: alpha.id, revision: 2, title: 'Work v2', description: '', link: 'https://example.com/v2', submittedById: a1.id, submittedAt: new Date() },
+    })
+    await prisma.milestoneChange.create({ data: { milestoneId: scored.id, kind: 'EDIT', field: 'description', oldValue: '', newValue: 'Edited', changedById: sup1.id, changedAt: new Date() } })
     const agent = await loginAgent(a1)
     for (const id of [scored.id, unscored.id]) {
       const res = await agent.get(path(id))
@@ -97,6 +101,8 @@ describe('TEST-11-05 (AC-11-2): an unreleased score is in no student response', 
       await agent.get(`/api/teams/${alpha.id}/milestones`),
       await agent.get(`/api/milestones/${scored.id}/submissions`),
       await agent.get(`/api/teams/${alpha.id}/board`), // F-10
+      await agent.get(`/api/milestones/${scored.id}/compare?a=1&b=2`), // F-07
+      await agent.get(`/api/milestones/${scored.id}/history`), // F-08
     ]
     for (const res of bodies) {
       expect(res.status).toBe(200)
@@ -163,6 +169,22 @@ describe('TEST-11-07 (AC-11-4): a released score changes only with a reason', ()
     await release(sup1, m.id)
     expect((await put(sup1, m.id, { score: 51, reason: 'abc' })).status).toBe(200)
     expect((await put(sup1, m.id, { score: 52, reason: 'r'.repeat(500) })).status).toBe(200)
+  })
+
+  it('a reason is counted in code points, as in the database CHECK: 2 or 501 emoji → 400 and nothing stored; 3 and 500 → 200', async () => {
+    const m = await milestone()
+    await put(sup1, m.id, { score: 50 })
+    await release(sup1, m.id)
+    const before = await changeCount(m.id)
+    for (const n of [2, 501]) {
+      const res = await put(sup1, m.id, { score: 60, reason: '😀'.repeat(n) })
+      expect({ n, status: res.status, fields: Object.keys(res.body.error?.fields ?? {}) }).toEqual({ n, status: 400, fields: ['reason'] })
+      expect(res.body.error.code).toBe('VALIDATION_ERROR')
+    }
+    expect(await storedScore(m.id)).toBe(50)
+    expect(await changeCount(m.id)).toBe(before)
+    expect((await put(sup1, m.id, { score: 60, reason: '😀😀😀' })).status).toBe(200)
+    expect((await put(sup1, m.id, { score: 61, reason: '😀'.repeat(500) })).status).toBe(200)
   })
 
   it('the released reason message is the documented one', async () => {

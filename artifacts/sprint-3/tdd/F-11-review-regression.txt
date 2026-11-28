@@ -1,0 +1,5 @@
+PR #90 review fixes: full run, 2026-11-29 02:55 (ICT), commit 187ec80
+cd server && npx vitest run: Test Files 28 passed (28), Tests 384 passed (384)
+cd client && npx vitest run: Test Files 13 passed (13), Tests 110 passed (110)
+RED for the reason fix: F-11-reason-length-red.txt (287b54b); fix: a7ec3ee
+Not run: Playwright E2E
