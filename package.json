@@ -10,6 +10,6 @@
     "test": "npm run test:server && npm run test:client"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.2"
   }
 }
