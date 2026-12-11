@@ -111,7 +111,7 @@ async function login(key: string) {
   const agent = request.agent(app)
   const res = await agent.post('/api/auth/login').send({ email: user.email, password })
   if (res.status !== 200) throw new Error(`login as ${key} failed: ${res.status}`)
-  return { name: user.name, agent }
+  return { key, name: user.name, agent }
 }
 
 async function main() {
@@ -134,21 +134,26 @@ async function main() {
     const target = betaMilestones.reduce((best, m) => (m._count.submissions > best._count.submissions ? m : best))
     log(`Records: Team Beta (id ${beta.id}, ${betaMilestones.length} milestones); its milestone with the most revisions: id ${target.id} (${target._count.submissions} revisions).`)
 
-    const endpoints: [string, string][] = [
+    // The optional third element limits an endpoint to one user (F-12: the
+    // summary is for supervisors only; a student would get 403).
+    const endpoints: [string, string, string?][] = [
       ['/api/teams', '/api/teams'],
       ['/api/teams/:beta/milestones', `/api/teams/${beta.id}/milestones`],
       ['/api/milestones/:milestone/submissions', `/api/milestones/${target.id}/submissions`],
       ['/api/teams/:beta/board', `/api/teams/${beta.id}/board`],
       ['/api/milestones/:milestone/history', `/api/milestones/${target.id}/history`],
+      ['/api/summary', '/api/summary', 'supervisor2'], // F-12 TEST-12-08 (AC-12-9), appended
     ]
     log('History endpoint (F-08): included (F-08 is merged at this commit).')
+    log('Summary endpoint (F-12, TEST-12-08): included for supervisor2 only (students get 403).')
     const users = [await login('supervisor2'), await login('beta1')]
 
     log()
     log('| User | Endpoint | p50 ms | p95 ms | max ms | Result |')
     log('| --- | --- | --- | --- | --- | --- |')
-    for (const { name, agent } of users) {
-      for (const [label, url] of endpoints) {
+    for (const { key, name, agent } of users) {
+      for (const [label, url, only] of endpoints) {
+        if (only && only !== key) continue
         for (let i = 0; i < WARMUP; i++) await agent.get(url).expect(200)
         const samples: number[] = []
         for (let i = 0; i < SAMPLES; i++) {
@@ -173,7 +178,8 @@ async function main() {
   log(`Overall: ${failed ? 'FAIL' : 'PASS'} (p95 < ${LIMIT_MS} ms for every endpoint and user: ${failed ? 'no' : 'yes'}).`)
 
   // Evidence file; a re-run of the same commit is kept next to the first one.
-  const dir = path.join(__dirname, '..', '..', 'artifacts', 'sprint-2', 'perf')
+  // Sprint 3 runs (F-12 adds the summary) go to sprint-3; earlier runs stay in sprint-2.
+  const dir = path.join(__dirname, '..', '..', 'artifacts', 'sprint-3', 'perf')
   fs.mkdirSync(dir, { recursive: true })
   let file = path.join(dir, `nfr-08-${commit}.txt`)
   for (let n = 2; fs.existsSync(file); n++) file = path.join(dir, `nfr-08-${commit}-run${n}.txt`)
