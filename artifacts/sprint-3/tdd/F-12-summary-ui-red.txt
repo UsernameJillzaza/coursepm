@@ -6,7 +6,7 @@ Command: npm --prefix client test -- tests/sprint-3/summary-ui.test.tsx
 > vitest run tests/sprint-3/summary-ui.test.tsx
 
 
- RUN  v4.1.12 D:/Claude Projects/coursepm-f12/client
+ RUN  v4.1.12 <repo>/client
 
  ❯ tests/sprint-3/summary-ui.test.tsx (10 tests | 9 failed) 8313ms
      × shows the title, the per-team rows and the totals, with the rate as a whole percent (half up) or "—" 1061ms

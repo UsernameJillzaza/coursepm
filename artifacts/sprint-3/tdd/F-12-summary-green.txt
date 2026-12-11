@@ -6,7 +6,7 @@ Command: npm --prefix server test -- tests/sprint-3/summary-rules.unit.test.ts t
 > vitest run tests/sprint-3/summary-rules.unit.test.ts tests/sprint-3/summary.api.test.ts
 
 
- RUN  v4.1.12 D:/Claude Projects/coursepm-f12/server
+ RUN  v4.1.12 <repo>/server
 
 Loaded Prisma config from prisma.config.ts.
 

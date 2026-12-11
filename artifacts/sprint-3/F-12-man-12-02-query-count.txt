@@ -6,7 +6,7 @@ Expected: the same count in both runs, exactly 6 (session, teams, milestones, fi
 > vitest run tests/sprint-3/summary.api.test.ts
 
 
- RUN  v4.1.12 D:/Claude Projects/coursepm-f12/server
+ RUN  v4.1.12 <repo>/server
 
 Loaded Prisma config from prisma.config.ts.
 
