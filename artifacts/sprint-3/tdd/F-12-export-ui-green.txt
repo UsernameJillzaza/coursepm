@@ -1,0 +1,16 @@
+F-12 export UI GREEN (TEST-UI-12 export part) + the whole client suite, code under test: 686f9b5 + the button committed with this log, 2026-12-12 01:54 ICT
+Command: npm --prefix client test
+
+
+> coursepm-client@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/Claude Projects/coursepm-f12/client
+
+
+ Test Files  15 passed (15)
+      Tests  124 passed (124)
+   Start at  01:54:32
+   Duration  7.72s (transform 3.72s, setup 9.66s, import 9.81s, tests 21.04s, environment 41.98s)
+
