@@ -151,3 +151,38 @@ describe('GET /api/summary (FR-17)', () => {
     expect(anon.body.error.code).toBe('UNAUTHENTICATED')
   })
 })
+
+// MAN-12-02, automated: the summary uses a fixed number of database calls,
+// whatever the number of teams and milestones (no query per team or
+// milestone, NFR-08). Every Prisma delegate method the request path can use is
+// counted, including the session lookup.
+describe('GET /api/summary query count (MAN-12-02)', () => {
+  const METHODS = {
+    session: ['findUnique'], team: ['findMany', 'findFirst'], milestone: ['findMany', 'findFirst'],
+    submission: ['findMany', 'groupBy', 'findFirst'], feedback: ['findMany'], deadlineExtension: ['findMany', 'groupBy'],
+  } as const
+  async function countCalls(agent: Agent) {
+    const spies = Object.entries(METHODS).flatMap(([model, methods]) =>
+      methods.map((m) => vi.spyOn((prisma as unknown as Record<string, Record<string, () => unknown>>)[model], m)))
+    try {
+      const res = await agent.get('/api/summary')
+      expect(res.status).toBe(200)
+      return spies.reduce((n, s) => n + s.mock.calls.length, 0)
+    } finally {
+      spies.forEach((s) => s.mockRestore())
+    }
+  }
+
+  it('MAN-12-02: one team with one milestone and three teams with seven milestones use the same number of calls', async () => {
+    const solo = await createUser('SUPERVISOR')
+    const one = await team(`Solo ${t}`, `S${t}-9`, [solo])
+    const mm = await prisma.milestone.create({ data: { teamId: one.id, title: `Solo m ${t}`, description: 'x', deadline: at(-5), createdById: solo.id } })
+    await revision(mm, 1, at(-6))
+    const asSolo = await loginAgent(solo)
+
+    const small = await countCalls(asSolo)
+    const large = await countCalls(asSup2)
+    expect(large).toBe(small)
+    expect(small).toBe(6) // session, teams, milestones, first revisions, latest revisions, extensions
+  })
+})
