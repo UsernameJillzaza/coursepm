@@ -1,0 +1,973 @@
+F-12 export UI RED (TEST-UI-12 export part), base c2b8106 (no Export CSV button yet), 2026-12-12 01:54 ICT
+Command: npm --prefix client test -- tests/sprint-3/export-ui.test.tsx
+
+
+> coursepm-client@0.1.0 test
+> vitest run tests/sprint-3/export-ui.test.tsx
+
+
+ RUN  v4.1.12 D:/Claude Projects/coursepm-f12/client
+
+ ❯ tests/sprint-3/export-ui.test.tsx (4 tests | 3 failed) 3121ms
+     × a supervisor sees Export CSV next to Progress board; a 200 saves the file under the server name 1047ms
+     × the button is disabled while the download is running 1021ms
+     × an error shows the API message in the standard alert and saves nothing 1015ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sprint-3/export-ui.test.tsx > TEST-UI-12 (AC-12-8): Export CSV > a supervisor sees Export CSV next to Progress board; a 200 saves the file under the server name
+TestingLibraryElementError: Unable to find role="button" and name "Export CSV"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/export-ui.test.tsx:57:33
+     55|     const calls = stubFetch(supervisor, csvReply)
+     56|     renderTeam()
+     57|     const button = await screen.findByRole('button', { name: 'Export C…
+       |                                 ^
+     58|     expect(screen.getByRole('link', { name: 'Progress board' }).parent…
+     59|     await userEvent.click(button)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/sprint-3/export-ui.test.tsx > TEST-UI-12 (AC-12-8): Export CSV > the button is disabled while the download is running
+TestingLibraryElementError: Unable to find role="button" and name "Export CSV"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/export-ui.test.tsx:69:33
+     67|     stubFetch(supervisor, () => new Promise<Response>((resolve) => { f…
+     68|     renderTeam()
+     69|     const button = await screen.findByRole('button', { name: 'Export C…
+       |                                 ^
+     70|     await userEvent.click(button)
+     71|     expect(button).toBeDisabled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/sprint-3/export-ui.test.tsx > TEST-UI-12 (AC-12-8): Export CSV > an error shows the API message in the standard alert and saves nothing
+TestingLibraryElementError: Unable to find role="button" and name "Export CSV"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-link"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/summary"[39m
+          [36m>[39m
+            [0mSummary[0m
+          [36m</a>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor One[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"breadcrumb"[39m
+      [36m>[39m
+        [36m<ol[39m
+          [33mclass[39m=[32m"breadcrumb"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"breadcrumb-item"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/teams"[39m
+            [36m>[39m
+              [0mMy teams[0m
+            [36m</a>[39m
+          [36m</li>[39m
+          [36m<li[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"breadcrumb-item active"[39m
+          [36m>[39m
+            [0mTeam Alpha[0m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"d-flex justify-content-between align-items-start gap-2"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h4 mb-0"[39m
+        [36m>[39m
+          [0mTeam Alpha[0m
+        [36m</h1>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"btn btn-outline-primary btn-sm"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams/1/board"[39m
+        [36m>[39m
+          [0mProgress board[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mCPE334-DEMO[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row g-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"col-md-4"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mMembers[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group mb-3"[39m
+          [36m/>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mSupervisors[0m
+          [36m</h2>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"list-group"[39m
+          [36m/>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"milestones-heading"[39m
+        [33mclass[39m=[32m"mt-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex justify-content-between align-items-center mb-3"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h5 mb-0"[39m
+            [33mid[39m=[32m"milestones-heading"[39m
+          [36m>[39m
+            [0mMilestones[0m
+          [36m</h2>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/teams/1/milestones/new"[39m
+          [36m>[39m
+            [0mNew milestone[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+        [36m>[39m
+          [0mNo milestones yet.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/export-ui.test.tsx:81:40
+     79|     )))
+     80|     renderTeam()
+     81|     await userEvent.click(await screen.findByRole('button', { name: 'E…
+       |                                        ^
+     82|     const alert = await screen.findByRole('alert')
+     83|     expect(alert).toHaveTextContent('Only supervisors can export a tea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  01:54:02
+   Duration  6.07s (transform 359ms, setup 445ms, import 575ms, tests 3.12s, environment 1.63s)
+
+
+Note: the student case passes because there is no button for anyone yet; the three failing cases fail on the missing button.
