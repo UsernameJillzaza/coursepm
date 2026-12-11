@@ -10,7 +10,10 @@ import type { Summary, SummaryNumbers } from './types'
 // RequireRole (supervisors only); the API answers 403 to anyone else.
 export function percent(rate: number | null): string {
   // Whole percent, rounded half up (0.125 → "13 %"); "—" when nothing is due.
-  return rate === null ? '—' : `${Math.round(rate * 100)} %`
+  // The API rate has 4 decimals, so rate × 10 000 is a whole number once
+  // rounded; dividing that by 100 lands exactly on .5 where it should
+  // (0.285 × 100 alone is 28.4999… in floating point).
+  return rate === null ? '—' : `${Math.round(Math.round(rate * 10_000) / 100)} %`
 }
 
 export default function SummaryPage() {
