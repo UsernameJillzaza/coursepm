@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../../src/App'
+import { percent } from '../../src/summary/SummaryPage'
 import { fail, fakeApi, ok, type Route } from '../helpers/fakeApi'
 
 // F-12 summary page (contract docs/sprints/sprint-3/F-12-summary-export.md,
@@ -43,6 +44,18 @@ const rowOf = (name: string) => screen.getByRole('row', { name: new RegExp(`^${n
 const cells = (r: HTMLElement) => within(r).getAllByRole('cell').map((c) => c.textContent)
 
 afterEach(() => vi.unstubAllGlobals())
+
+describe('TEST-UI-12 (AC-12-8): percent()', () => {
+  it('rounds half up to a whole percent even where rate × 100 is not exact in floating point', () => {
+    expect(percent(null)).toBe('—')
+    expect(percent(0)).toBe('0 %')
+    expect(percent(0.125)).toBe('13 %')
+    expect(percent(0.285)).toBe('29 %') // 0.285 * 100 = 28.499999999999996
+    expect(percent(0.145)).toBe('15 %') // 0.145 * 100 = 14.499999999999998
+    expect(percent(0.6667)).toBe('67 %')
+    expect(percent(1)).toBe('100 %')
+  })
+})
 
 describe('TEST-UI-12 (AC-12-8): summary page', () => {
   it('shows the title, the per-team rows and the totals, with the rate as a whole percent (half up) or "—"', async () => {

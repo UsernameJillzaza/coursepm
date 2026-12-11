@@ -1,0 +1,37 @@
+F-12 self-review finding: percent() half-up rounding RED, base 932b8b1, 2026-12-12 02:03 ICT
+Command: npm --prefix client test -- tests/sprint-3/summary-ui.test.tsx
+
+
+> coursepm-client@0.1.0 test
+> vitest run tests/sprint-3/summary-ui.test.tsx
+
+
+ RUN  v4.1.12 <repo>/client
+
+ ❯ tests/sprint-3/summary-ui.test.tsx (11 tests | 1 failed) 1032ms
+     × rounds half up to a whole percent even where rate × 100 is not exact in floating point 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): percent() > rounds half up to a whole percent even where rate × 100 is not exact in floating point
+AssertionError: expected '28 %' to be '29 %' // Object.is equality
+
+Expected: "29 %"
+Received: "28 %"
+
+ ❯ tests/sprint-3/summary-ui.test.tsx:53:28
+     51|     expect(percent(0)).toBe('0 %')
+     52|     expect(percent(0.125)).toBe('13 %')
+     53|     expect(percent(0.285)).toBe('29 %') // 0.285 * 100 = 28.4999999999…
+       |                            ^
+     54|     expect(percent(0.145)).toBe('15 %') // 0.145 * 100 = 14.4999999999…
+     55|     expect(percent(0.6667)).toBe('67 %')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  02:03:52
+   Duration  7.10s (transform 639ms, setup 832ms, import 1.09s, tests 1.03s, environment 3.61s)
+
