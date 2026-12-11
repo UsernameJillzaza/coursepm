@@ -21,10 +21,10 @@ const summary = (over: Record<string, unknown> = {}) => ({
     row(22, 'Team Gamma', { due: 8, onTime: 1, onTimeRate: 0.125, overdue: 2, awaitingFeedback: 0 }),
     row(23, 'Team Delta', { overdue: 0, awaitingFeedback: 1 }),
   ],
-  overdue: [{ teamId: 22, teamName: 'Team Gamma', milestoneId: 31, title: 'Proposal', deadline: '2026-12-01T11:00:00.000Z' }],
+  overdue: [{ teamId: 22, teamName: 'Team Gamma', milestoneId: 31, title: 'Proposal', deadline: '2026-12-10T11:00:00.000Z' }],
   awaitingFeedback: [{
     teamId: 23, teamName: 'Team Delta', milestoneId: 41, title: 'Design review', revision: 2,
-    submittedAt: '2026-12-05T11:00:00.000Z', submittedBy: { id: 7, name: 'Delta Student' },
+    submittedAt: '2026-12-11T11:00:00.000Z', submittedBy: { id: 7, name: 'Delta Student' },
   }],
   ...over,
 })
@@ -73,10 +73,10 @@ describe('TEST-UI-12 (AC-12-8): summary page', () => {
     renderAt('/summary')
     const overdue = await screen.findByRole('region', { name: 'Overdue milestones' })
     expect(within(overdue).getByRole('link', { name: 'Proposal' })).toHaveAttribute('href', '/milestones/31')
-    expect(within(overdue).getByText('Team Gamma · deadline 1 Dec 2026 18:00')).toBeInTheDocument()
+    expect(within(overdue).getByText('Team Gamma · deadline 10 Dec 2026 18:00')).toBeInTheDocument()
     const waiting = screen.getByRole('region', { name: 'Waiting for feedback' })
     expect(within(waiting).getByRole('link', { name: 'Design review' })).toHaveAttribute('href', '/milestones/41')
-    expect(within(waiting).getByText('Team Delta · revision 2 by Delta Student, waiting since 5 Dec 2026 18:00')).toBeInTheDocument()
+    expect(within(waiting).getByText('Team Delta · revision 2 by Delta Student, waiting since 11 Dec 2026 18:00')).toBeInTheDocument()
   })
 
   it('empty lists say so', async () => {
