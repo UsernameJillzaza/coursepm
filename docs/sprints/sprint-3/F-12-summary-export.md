@@ -1,11 +1,10 @@
 # F-12 Supervisor summary and CSV export — feature contract
 
-Version 1.1 · 2026-12-12 (implemented; clarifications below) · 1.0 · 2026-11-28 · Issue: #73 (contract); implementation: Sprint 3, branch `feature/f12-summary-export` (Issue to
-be created) · Links: FR-17, FR-18, NFR-02, NFR-07, NFR-08, NFR-10, D-03, D-05, D-06, D-09 ·
+Version 1.1 · 2026-12-12 (implemented; clarifications below) · 1.0 · 2026-11-28 · Issue: #73 (contract); implementation: Issue #101, branch `feature/101-summary-export` · Links: FR-17, FR-18, NFR-02, NFR-07, NFR-08, NFR-10, D-03, D-05, D-06, D-09 ·
 Depends on: **F-10** (`deriveMilestoneState`, board drill-down), **F-11** (score fields in the
 export), F-08 (`originalDeadline`, `closedAt`), F-09 (`RequireRole`, `NoAccess`, and the `ADMIN` access tests)
 
-**Status:** implemented 2026-12-12 on branch `feature/f12-summary-export` (RED → GREEN logs in `artifacts/sprint-3/tdd/F-12-*.txt`). It was contract only at Deliverable 2 (29 Nov).
+**Status:** implemented 2026-12-12 on branch `feature/101-summary-export` (RED → GREEN logs in `artifacts/sprint-3/tdd/F-12-*.txt`). It was contract only at Deliverable 2 (29 Nov).
 
 **Clarifications made while implementing (v1.1), none of which changes a rule:**
 - The pooled totals row is computed by `poolTotals(teams)` in `server/src/rules/summary.ts`, next to `summarizeTeam`.

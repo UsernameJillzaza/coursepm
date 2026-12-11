@@ -29,7 +29,7 @@ traceability 10 · E integrated, deployed release candidate 15.
 | F-09 | `ADMIN` role: create teams, assign students/supervisors, deactivate accounts | FR-14, BR-01 | F-03 | 2 |
 | F-10 | Team progress board (Not submitted / Submitted / Feedback given / Overdue / Closed) with drill-down | FR-15, NFR-08 | F-05, F-06 + **F-08** (Closed state, extended deadline; `features.md` lists only F-05, F-06 — added in S2-0) | 2 |
 | F-11 | Score 0–100, release control, change reason | FR-16, BR-12, Q-01 | F-06 | 3 — **implemented now** as the required working Sprint 3 rule |
-| F-12 | Cross-team summary + CSV export | FR-17, FR-18 | F-10, F-11 | 3 — contract only by 29 Nov; implemented 2026-12-12 (branch `feature/f12-summary-export`) |
+| F-12 | Cross-team summary + CSV export | FR-17, FR-18 | F-10, F-11 | 3 — contract only by 29 Nov; implemented 2026-12-12 (branch `feature/101-summary-export`) |
 
 Notes from the current code (`server/prisma/schema.prisma` on `a342ed5`):
 
