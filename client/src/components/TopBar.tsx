@@ -18,11 +18,11 @@ export default function TopBar() {
 
   return (
     <nav className="navbar navbar-expand bg-body-tertiary border-bottom mb-4">
-      <div className="container">
+      <div className="container flex-wrap gap-2">
         <Link className="navbar-brand fw-semibold" to={homePath(user)}>
           CoursePM
         </Link>
-        <div className="d-flex align-items-center gap-3">
+        <div className="d-flex flex-wrap align-items-center justify-content-end column-gap-3 row-gap-1">
           {/* F-12: the cross-team summary is for supervisors only. */}
           {user.role === 'SUPERVISOR' && (
             <Link className="nav-link" to="/summary">
