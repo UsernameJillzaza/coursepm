@@ -63,9 +63,9 @@ beforeAll(async () => {
   // M1: revision 1 on time, revision 2 after the original deadline (within an
   // extension), feedback on 1, a released score.
   const m1 = await milestone(alpha.id, 'Proposal', d('2026-11-25T16:59:59.000Z'))
-  await extend(m1, d('2026-11-28T16:59:59.000Z'))
+  await extend(m1, d('2026-11-26T10:00:00.000Z')) // still before M2's deadline: rows follow the current deadline
   await feedbackOn((await revision(m1, 1, a1, d('2026-11-25T10:00:00.000Z'), { title: 'Draft', description: 'First try' })).id, 'Good start', d('2026-11-26T03:00:00.000Z'))
-  await revision(m1, 2, a2, d('2026-11-27T10:00:00.000Z'))
+  await revision(m1, 2, a2, d('2026-11-26T05:00:00.000Z'))
   await score(m1.id, 85, true)
   // M2: no revision, a released score of 0.
   const m2 = await milestone(alpha.id, 'Interim report', d('2026-11-26T16:59:59.000Z'))
@@ -138,7 +138,7 @@ describe('GET /api/teams/:teamId/export.csv (FR-18)', () => {
     ])
     expect(rows[0]).toEqual({
       team_id: String(alpha.id), team_name: 'Team Alpha Export', milestone_id: String(ids.m1), milestone_title: 'Proposal',
-      deadline: '2026-11-28T23:59:59.000+07:00', original_deadline: '2026-11-25T23:59:59.000+07:00', closed_early_at: '',
+      deadline: '2026-11-26T17:00:00.000+07:00', original_deadline: '2026-11-25T23:59:59.000+07:00', closed_early_at: '',
       milestone_state: 'SUBMITTED', revision: '1', submitted_at: '2026-11-25T17:00:00.000+07:00', submitted_by: a1.name,
       submission_title: 'Draft', submission_description: 'First try', submission_link: 'https://example.com/v1',
       on_time: 'yes', feedback_at: '2026-11-26T10:00:00.000+07:00', feedback_by: sup1.name, feedback_text: 'Good start',
