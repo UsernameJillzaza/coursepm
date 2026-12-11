@@ -1,0 +1,299 @@
+F-12 summary RED (TEST-12-01 … TEST-12-04), base 2b196aa (stub commit), 2026-12-12 01:47 ICT
+Command: npm --prefix server test -- tests/sprint-3/summary-rules.unit.test.ts tests/sprint-3/summary.api.test.ts
+
+
+> coursepm-server@0.1.0 test
+> vitest run tests/sprint-3/summary-rules.unit.test.ts tests/sprint-3/summary.api.test.ts
+
+
+ RUN  v4.1.12 D:/Claude Projects/coursepm-f12/server
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "coursepm_s3rc_test", schema "public" at "localhost:5432"
+
+10 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+ ❯ tests/sprint-3/summary.api.test.ts (2 tests | 2 failed) 598ms
+     × TEST-12-03 (AC-12-2): Supervisor 2 gets the expected numbers, order and lists, and no Alpha data 22ms
+     × TEST-12-04 (AC-12-3): Student 403, ADMIN 403, supervisor with no team 200 empty, no session 401 9ms
+ ❯ tests/sprint-3/summary-rules.unit.test.ts (13 tests | 9 failed) 24ms
+     × TEST-12-01a: revision 1 exactly at the original deadline is on time, 1 ms later is late 9ms
+     × TEST-12-01d: due only after the original deadline (inclusive deadline, D-05) 1ms
+     × TEST-12-01f: extended, nothing submitted, now past the original but before the new deadline → due and not on time 1ms
+     × TEST-12-01g: closed early with revision 1 at the original deadline, now past it → due and on time 1ms
+     × TEST-12-02b: 3 due, 2 on time → 0.6667 (half up, 4 decimals) 4ms
+     × TEST-12-02c: one overdue and one awaiting feedback are counted with the F-10 states 1ms
+     × TEST-12-02d: a milestone closed early with an unanswered revision is counted in neither list 1ms
+     × TEST-12-02e: extended with no revision → due, not on time, and in neither list 1ms
+     × TEST-12-02f: totals are pooled (1/2 and 1/1 → 0.6667, not the 0.75 average) 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > isOnTime / isDue (AC-12-1) > TEST-12-01a: revision 1 exactly at the original deadline is on time, 1 ms later is late
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:15:86
+     13| describe('isOnTime / isDue (AC-12-1)', () => {
+     14|   it('TEST-12-01a: revision 1 exactly at the original deadline is on t…
+     15|     expect(isOnTime(m({ revision1SubmittedAt: O, latest: { hasFeedback…
+       |                                                                                      ^
+     16|     expect(isOnTime(m({ revision1SubmittedAt: ms(O, 1), latest: { hasF…
+     17|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > isOnTime / isDue (AC-12-1) > TEST-12-01d: due only after the original deadline (inclusive deadline, D-05)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:30:34
+     28|   it('TEST-12-01d: due only after the original deadline (inclusive dea…
+     29|     expect(isDue(m(), O)).toBe(false)
+     30|     expect(isDue(m(), ms(O, 1))).toBe(true)
+       |                                  ^
+     31|   })
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > isOnTime / isDue (AC-12-1) > TEST-12-01f: extended, nothing submitted, now past the original but before the new deadline → due and not on time
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:40:27
+     38|     const x = m({ deadline: ms(O, 48 * HOUR) })
+     39|     const now = ms(O, HOUR)
+     40|     expect(isDue(x, now)).toBe(true)
+       |                           ^
+     41|     expect(isOnTime(x)).toBe(false)
+     42|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > isOnTime / isDue (AC-12-1) > TEST-12-01g: closed early with revision 1 at the original deadline, now past it → due and on time
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:46:35
+     44|   it('TEST-12-01g: closed early with revision 1 at the original deadli…
+     45|     const x = m({ closedAt: ms(O, -HOUR), revision1SubmittedAt: O, lat…
+     46|     expect(isDue(x, ms(O, HOUR))).toBe(true)
+       |                                   ^
+     47|     expect(isOnTime(x)).toBe(true)
+     48|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > summarizeTeam / poolTotals (AC-12-1) > TEST-12-02b: 3 due, 2 on time → 0.6667 (half up, 4 decimals)
+AssertionError: expected { milestones: 3, due: +0, …(4) } to match object { milestones: 3, due: 3, …(4) }
+
+- Expected
++ Received
+
+  {
+    "awaitingFeedback": 0,
+-   "due": 3,
++   "due": 0,
+    "milestones": 3,
+-   "onTime": 2,
+-   "onTimeRate": 0.6667,
++   "onTime": 0,
++   "onTimeRate": null,
+    "overdue": 0,
+  }
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:66:15
+     64|       m({ revision1SubmittedAt: ms(O, 1), latest: { hasFeedback: true …
+     65|     ], now)
+     66|     expect(s).toMatchObject({ milestones: 3, due: 3, onTime: 2, onTime…
+       |               ^
+     67|   })
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > summarizeTeam / poolTotals (AC-12-1) > TEST-12-02c: one overdue and one awaiting feedback are counted with the F-10 states
+AssertionError: expected { milestones: 2, due: +0, …(4) } to match object { due: 2, onTime: 1, …(3) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "awaitingFeedback": 1,
+-   "due": 2,
+-   "onTime": 1,
+-   "onTimeRate": 0.5,
+-   "overdue": 1,
++   "awaitingFeedback": 0,
++   "due": 0,
++   "onTime": 0,
++   "onTimeRate": null,
++   "overdue": 0,
+  }
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:74:15
+     72|       m({ revision1SubmittedAt: ms(O, -HOUR), latest: { hasFeedback: f…
+     73|     ], now)
+     74|     expect(s).toMatchObject({ due: 2, onTime: 1, onTimeRate: 0.5, over…
+       |               ^
+     75|   })
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > summarizeTeam / poolTotals (AC-12-1) > TEST-12-02d: a milestone closed early with an unanswered revision is counted in neither list
+AssertionError: expected { milestones: 1, due: +0, …(4) } to match object { Object (due, onTime, ...) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "awaitingFeedback": 0,
+-   "due": 1,
+-   "onTime": 1,
++   "due": 0,
++   "onTime": 0,
+    "overdue": 0,
+  }
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:79:15
+     77|   it('TEST-12-02d: a milestone closed early with an unanswered revisio…
+     78|     const s = summarizeTeam([m({ closedAt: ms(O, -HOUR), revision1Subm…
+     79|     expect(s).toMatchObject({ due: 1, onTime: 1, overdue: 0, awaitingF…
+       |               ^
+     80|   })
+     81|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > summarizeTeam / poolTotals (AC-12-1) > TEST-12-02e: extended with no revision → due, not on time, and in neither list
+AssertionError: expected { milestones: 1, due: +0, …(4) } to deeply equal { milestones: 1, due: 1, …(4) }
+
+- Expected
++ Received
+
+  {
+    "awaitingFeedback": 0,
+-   "due": 1,
++   "due": 0,
+    "milestones": 1,
+    "onTime": 0,
+-   "onTimeRate": 0,
++   "onTimeRate": null,
+    "overdue": 0,
+  }
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:84:15
+     82|   it('TEST-12-02e: extended with no revision → due, not on time, and i…
+     83|     const s = summarizeTeam([m({ deadline: ms(now, 24 * HOUR) })], now)
+     84|     expect(s).toEqual({ milestones: 1, due: 1, onTime: 0, onTimeRate: …
+       |               ^
+     85|   })
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/sprint-3/summary-rules.unit.test.ts > summarizeTeam / poolTotals (AC-12-1) > TEST-12-02f: totals are pooled (1/2 and 1/1 → 0.6667, not the 0.75 average)
+AssertionError: expected { milestones: +0, due: +0, …(4) } to deeply equal { milestones: 6, due: 3, …(4) }
+
+- Expected
++ Received
+
+  {
+-   "awaitingFeedback": 2,
+-   "due": 3,
+-   "milestones": 6,
+-   "onTime": 2,
+-   "onTimeRate": 0.6667,
+-   "overdue": 1,
++   "awaitingFeedback": 0,
++   "due": 0,
++   "milestones": 0,
++   "onTime": 0,
++   "onTimeRate": null,
++   "overdue": 0,
+  }
+
+ ❯ tests/sprint-3/summary-rules.unit.test.ts:90:32
+     88|     const a = { milestones: 2, due: 2, onTime: 1, onTimeRate: 0.5, ove…
+     89|     const b = { milestones: 4, due: 1, onTime: 1, onTimeRate: 1, overd…
+     90|     expect(poolTotals([a, b])).toEqual({ milestones: 6, due: 3, onTime…
+       |                                ^
+     91|     expect(poolTotals([])).toEqual({ milestones: 0, due: 0, onTime: 0,…
+     92|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/sprint-3/summary.api.test.ts > GET /api/summary (FR-17) > TEST-12-03 (AC-12-2): Supervisor 2 gets the expected numbers, order and lists, and no Alpha data
+AssertionError: expected undefined to be 'no-store' // Object.is equality
+
+- Expected:
+"no-store"
+
++ Received:
+undefined
+
+ ❯ tests/sprint-3/summary.api.test.ts:109:42
+    107|     const res = await asSup2.get('/api/summary')
+    108|     expect(res.status).toBe(200)
+    109|     expect(res.headers['cache-control']).toBe('no-store')
+       |                                          ^
+    110|     expect(new Date(res.body.generatedAt).getTime()).toBeGreaterThanOr…
+    111|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/sprint-3/summary.api.test.ts > GET /api/summary (FR-17) > TEST-12-04 (AC-12-3): Student 403, ADMIN 403, supervisor with no team 200 empty, no session 401
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ tests/sprint-3/summary.api.test.ts:138:28
+    136|     const forbidden = { error: { code: 'FORBIDDEN', message: 'Only sup…
+    137|     const student = await asA1.get('/api/summary')
+    138|     expect(student.status).toBe(403)
+       |                            ^
+    139|     expect(student.body).toEqual(forbidden)
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 4 passed (15)
+   Start at  01:48:02
+   Duration  5.75s (transform 305ms, setup 0ms, import 755ms, tests 622ms, environment 0ms)
+
+
+Note: 4 cases pass against the stub only because it answers false / null (TEST-12-01b, 01c, 01e, 02a check a "no" outcome); every failing case fails on an assertion.
