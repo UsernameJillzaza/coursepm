@@ -13,8 +13,9 @@ import MilestonePage from './milestones/MilestonePage'
 import NewMilestonePage from './milestones/NewMilestonePage'
 import RevisionsPage from './milestones/RevisionsPage'
 import BoardPage from './board/BoardPage'
+import SummaryPage from './summary/SummaryPage'
 
-// SDS §3 route map. F-04 adds the milestone routes; F-07 adds /milestones/:id/revisions; F-09 adds /admin; F-10 adds /teams/:teamId/board.
+// SDS §3 route map. F-04 adds the milestone routes; F-07 adds /milestones/:id/revisions; F-09 adds /admin; F-10 adds /teams/:teamId/board; F-12 adds /summary.
 export default function App() {
   return (
     <AuthProvider>
@@ -75,6 +76,16 @@ export default function App() {
             <RequireAuth>
               <RequireRole role="ADMIN">
                 <AdminPage />
+              </RequireRole>
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/summary"
+          element={
+            <RequireAuth>
+              <RequireRole role="SUPERVISOR">
+                <SummaryPage />
               </RequireRole>
             </RequireAuth>
           }
