@@ -5,6 +5,7 @@ const ROLE_LABEL = { STUDENT: 'Student', SUPERVISOR: 'Supervisor', ADMIN: 'Admin
 
 // SDS §3 shared layout: name + role, and Log out (AC-01-4). F-09: an ADMIN
 // gets an Admin link, and the brand goes to /admin instead of My teams.
+// F-12: a SUPERVISOR gets a Summary link.
 export default function TopBar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
@@ -22,6 +23,12 @@ export default function TopBar() {
           CoursePM
         </Link>
         <div className="d-flex align-items-center gap-3">
+          {/* F-12: the cross-team summary is for supervisors only. */}
+          {user.role === 'SUPERVISOR' && (
+            <Link className="nav-link" to="/summary">
+              Summary
+            </Link>
+          )}
           {user.role === 'ADMIN' && (
             <Link className="nav-link" to="/admin">
               Admin
