@@ -1,0 +1,25 @@
+# NFR-08 measurement (TEST-10-07) — commit c4590dc — 2026-12-11T18:55:10.508Z
+$ npm --prefix server run perf:nfr08
+Method: one in-process Express app, one logged-in Supertest agent per user (logins before timing), 5 warm-ups + 50 timed requests per endpoint per user; p95 = nearest rank (48th of 50); pass when p95 < 500 ms.
+Node v24.19.0 on win32; database: the seeded development database (DATABASE_URL).
+Dataset (whole database, demo seed + fixture): {"teams":3,"milestones":35,"submissions":32,"feedback":24,"extensions":7}; fixture: 30 milestones (10 per team).
+Records: Team Beta (id 2, 10 milestones); its milestone with the most revisions: id 21 (3 revisions).
+History endpoint (F-08): included (F-08 is merged at this commit).
+Summary endpoint (F-12, TEST-12-08): included for supervisor2 only (students get 403).
+
+| User | Endpoint | p50 ms | p95 ms | max ms | Result |
+| --- | --- | --- | --- | --- | --- |
+| Dr. Supervisor Two | GET /api/teams | 5.1 | 7.5 | 30.6 | PASS |
+| Dr. Supervisor Two | GET /api/teams/:beta/milestones | 5.7 | 11.4 | 21.8 | PASS |
+| Dr. Supervisor Two | GET /api/milestones/:milestone/submissions | 6.4 | 9.1 | 11.9 | PASS |
+| Dr. Supervisor Two | GET /api/teams/:beta/board | 4.8 | 9.1 | 146.1 | PASS |
+| Dr. Supervisor Two | GET /api/milestones/:milestone/history | 5.5 | 8.0 | 10.1 | PASS |
+| Dr. Supervisor Two | GET /api/summary | 6.5 | 10.6 | 11.7 | PASS |
+| Beta Student 1 | GET /api/teams | 2.9 | 4.8 | 5.3 | PASS |
+| Beta Student 1 | GET /api/teams/:beta/milestones | 4.5 | 10.1 | 13.7 | PASS |
+| Beta Student 1 | GET /api/milestones/:milestone/submissions | 3.6 | 6.4 | 14.4 | PASS |
+| Beta Student 1 | GET /api/teams/:beta/board | 7.1 | 11.8 | 18.1 | PASS |
+| Beta Student 1 | GET /api/milestones/:milestone/history | 5.3 | 7.3 | 7.9 | PASS |
+
+Teardown: fixture removed; dataset now {"teams":3,"milestones":5,"submissions":5,"feedback":3,"extensions":1}.
+Overall: PASS (p95 < 500 ms for every endpoint and user: yes).

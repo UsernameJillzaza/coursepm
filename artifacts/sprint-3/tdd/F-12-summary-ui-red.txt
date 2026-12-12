@@ -1,0 +1,940 @@
+F-12 summary UI RED (TEST-UI-12, summary part), base 635f70b (stub page), 2026-12-12 01:49 ICT
+Command: npm --prefix client test -- tests/sprint-3/summary-ui.test.tsx
+
+
+> coursepm-client@0.1.0 test
+> vitest run tests/sprint-3/summary-ui.test.tsx
+
+
+ RUN  v4.1.12 <repo>/client
+
+ ❯ tests/sprint-3/summary-ui.test.tsx (10 tests | 9 failed) 8313ms
+     × shows the title, the per-team rows and the totals, with the rate as a whole percent (half up) or "—" 1061ms
+     × non-zero overdue and awaiting numbers link to the filtered board; zero counts and the totals row are plain text 1013ms
+     × lists overdue milestones and work waiting for feedback, each linking to the milestone 1010ms
+     × empty lists say so 1006ms
+     × the table scrolls inside its own container (MAN-12-01 checks the real width) 1012ms
+     × shows the shared spinner while pending 120ms
+     × a supervisor with no team sees the shared empty state 1014ms
+     × an error shows the alert with Retry, and Retry requests the summary again 1013ms
+     × the Summary link is in the top bar for a supervisor only 1041ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > shows the title, the per-team rows and the totals, with the rate as a whole percent (half up) or "—"
+TestingLibraryElementError: Unable to find role="heading" and name "Summary of my teams"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:51:25
+     49|     summaryApi({ 'GET /api/summary': ok(summary()) })
+     50|     renderAt('/summary')
+     51|     expect(await screen.findByRole('heading', { level: 1, name: 'Summa…
+       |                         ^
+     52|     expect(screen.getAllByRole('columnheader').map((h) => h.textConten…
+     53|       ['Team', 'Milestones', 'Due', 'On-time rate', 'Overdue', 'Awaiti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > non-zero overdue and awaiting numbers link to the filtered board; zero counts and the totals row are plain text
+TestingLibraryElementError: Unable to find role="heading" and name "Summary of my teams"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:63:18
+     61|     summaryApi({ 'GET /api/summary': ok(summary()) })
+     62|     renderAt('/summary')
+     63|     await screen.findByRole('heading', { level: 1, name: 'Summary of m…
+       |                  ^
+     64|     expect(within(rowOf('Team Gamma')).getByRole('link', { name: '2' }…
+     65|     expect(within(rowOf('Team Delta')).getByRole('link', { name: '1' }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > lists overdue milestones and work waiting for feedback, each linking to the milestone
+TestingLibraryElementError: Unable to find role="region" and name "Overdue milestones"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:74:34
+     72|     summaryApi({ 'GET /api/summary': ok(summary()) })
+     73|     renderAt('/summary')
+     74|     const overdue = await screen.findByRole('region', { name: 'Overdue…
+       |                                  ^
+     75|     expect(within(overdue).getByRole('link', { name: 'Proposal' })).to…
+     76|     expect(within(overdue).getByText('Team Gamma · deadline 1 Dec 2026…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > empty lists say so
+TestingLibraryElementError: Unable to find an element with the text: No overdue milestones.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:85:25
+     83|     summaryApi({ 'GET /api/summary': ok(summary({ overdue: [], awaitin…
+     84|     renderAt('/summary')
+     85|     expect(await screen.findByText('No overdue milestones.')).toBeInTh…
+       |                         ^
+     86|     expect(screen.getByText('Nothing is waiting for feedback.')).toBeI…
+     87|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > the table scrolls inside its own container (MAN-12-01 checks the real width)
+TestingLibraryElementError: Unable to find role="table"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:92:32
+     90|     summaryApi({ 'GET /api/summary': ok(summary()) })
+     91|     renderAt('/summary')
+     92|     const table = await screen.findByRole('table')
+       |                                ^
+     93|     expect(table.parentElement).toHaveClass('table-responsive')
+     94|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > shows the shared spinner while pending
+TestingLibraryElementError: Unable to find an accessible element with the role "status" and name "Loading"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<main[39m
+  [33mclass[39m=[32m"container"[39m
+[36m/>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/sprint-3/summary-ui.test.tsx:103:25
+    101|     renderAt('/summary')
+    102|     const main = await screen.findByRole('main')
+    103|     expect(within(main).getByRole('status', { name: 'Loading' })).toBe…
+       |                         ^
+    104|   })
+    105|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > a supervisor with no team sees the shared empty state
+TestingLibraryElementError: Unable to find an element with the text: You are not assigned to any team.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:109:25
+    107|     summaryApi({ 'GET /api/summary': ok(summary({ teams: [], overdue: …
+    108|     renderAt('/summary')
+    109|     expect(await screen.findByText('You are not assigned to any team.'…
+       |                         ^
+    110|     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+    111|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > an error shows the alert with Retry, and Retry requests the summary again
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m/>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:119:32
+    117|     })
+    118|     renderAt('/summary')
+    119|     const alert = await screen.findByRole('alert')
+       |                                ^
+    120|     expect(alert).toHaveTextContent('Unexpected server error.')
+    121|     await userEvent.click(within(alert).getByRole('button', { name: 'R…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/sprint-3/summary-ui.test.tsx > TEST-UI-12 (AC-12-8): summary page > the Summary link is in the top bar for a supervisor only
+TestingLibraryElementError: Unable to find role="link" and name "Summary"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy teams[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mYou are not in any team yet.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<nav[39m
+      [33mclass[39m=[32m"navbar navbar-expand bg-body-tertiary border-bottom mb-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"navbar-brand fw-semibold"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/teams"[39m
+        [36m>[39m
+          [0mCoursePM[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"d-flex align-items-center gap-3"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0mDr. Supervisor Two[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge text-bg-secondary"[39m
+          [36m>[39m
+            [0mSupervisor[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mLog out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</nav>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"container"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy teams[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+      [36m>[39m
+        [0mYou are not in any team yet.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+    [36m<footer[39m
+      [33mclass[39m=[32m"container border-top mt-5 py-3 small text-body-secondary"[39m
+    [36m>[39m
+      [0mCoursePM development build[0m
+    [36m</footer>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sprint-3/summary-ui.test.tsx:129:25
+    127|     summaryApi({}, supervisor)
+    128|     const first = renderAt('/teams')
+    129|     expect(await screen.findByRole('link', { name: 'Summary' })).toHav…
+       |                         ^
+    130|     first.unmount()
+    131|     vi.unstubAllGlobals()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+   Start at  01:49:50
+   Duration  11.30s (transform 439ms, setup 485ms, import 629ms, tests 8.31s, environment 1.59s)
+
+
+Note: the one passing case ("a student opening /summary sees No access") is covered by the F-09 RequireRole guard added with the route in the stub commit; every failing case fails on a missing element (query assertion).

@@ -1,12 +1,19 @@
 # F-12 Supervisor summary and CSV export — feature contract
 
-Version 1.0 · 2026-11-28 · Issue: #73 (contract); implementation: Sprint 3, after 29 Nov (Issue to
-be created) · Links: FR-17, FR-18, NFR-02, NFR-07, NFR-08, NFR-10, D-03, D-05, D-06, D-09 ·
+Version 1.1 · 2026-12-12 (implemented; clarifications below) · 1.0 · 2026-11-28 · Issue: #73 (contract); implementation: Issue #101, branch `feature/101-summary-export` · Links: FR-17, FR-18, NFR-02, NFR-07, NFR-08, NFR-10, D-03, D-05, D-06, D-09 ·
 Depends on: **F-10** (`deriveMilestoneState`, board drill-down), **F-11** (score fields in the
 export), F-08 (`originalDeadline`, `closedAt`), F-09 (`RequireRole`, `NoAccess`, and the `ADMIN` access tests)
 
-**Status:** contract only by 29 Nov (Deliverable 2 Part C). It will not be implemented before the
-Sprint 2 release.
+**Status:** implemented 2026-12-12 on branch `feature/101-summary-export` (RED → GREEN logs in `artifacts/sprint-3/tdd/F-12-*.txt`). It was contract only at Deliverable 2 (29 Nov).
+
+**Clarifications made while implementing (v1.1), none of which changes a rule:**
+- The pooled totals row is computed by `poolTotals(teams)` in `server/src/rules/summary.ts`, next to `summarizeTeam`.
+- Times in the CSV carry milliseconds (`2026-11-25T23:59:59.000+07:00`), so a revision at the inclusive deadline can be told apart from 1 ms later.
+- Export rows follow the **current** (possibly extended) deadline, as this contract says; the TEST-12-05 fixture was adjusted so that its documented row order holds (commit `eb77919`).
+- MAN-12-02 is automated (delegate calls counted with `vi.spyOn`, exactly 6 for 1 or 3 teams) instead of a printed query log, and MAN-12-01 is automated in the E2E journey TEST-12-E2E (page width ≤ 375 px). That journey found the supervisor top bar overflowing at 375 px once the **Summary** link was added; the top bar now wraps (`4d246ea`).
+- The pre-PR self-review found that `Math.round(rate * 100)` gives "28 %" for 0.285 (floating point); the UI now rounds from the 4-decimal value (RED `8f7f12a`, fix `ae9edde`).
+- `perf:nfr08` measures `GET /api/summary` for supervisor2 only (a student gets 403) and Sprint 3 runs are saved under `artifacts/sprint-3/perf/`.
+- `docs/system-sds.md`: the F-11 note "score never in another DTO (D-10)" now names the supervisor-only CSV export, which carries the score as this contract always specified; students still never see an unreleased score (the export answers them 403).
 
 ## Purpose
 
@@ -173,13 +180,13 @@ before its implementation, with logs in `artifacts/sprint-3/tdd/F-12-*.txt`.
 ## Definition of Done
 
 The Sprint 1 [definition-of-done.md](../sprint-1/definition-of-done.md) applies, plus:
-- [ ] Built after F-10 and F-11 have merged. The score columns follow the merged F-11 data model. The ADMIN rows of TEST-12-04 run once F-09 has merged.
-- [ ] F-12 uses `RequireRole` and `NoAccess` from F-09, and adds `Empty`, with component tests (TEST-UI-12).
-- [ ] F-12 only **appends** `GET /api/summary` to the `perf:nfr08` endpoint list. TEST-10-07 is unchanged, and the Sprint 3 run measures the F-10 endpoints plus the summary. The export is a download, not a list endpoint, so it is not timed.
-- [ ] Manual checks MAN-12-01 (phone-width table) and MAN-12-02 (fixed number of queries, query log printed once) recorded in the STS.
-- [ ] No migration. `docs/system-sds.md` describes both endpoints, and the definitions table above.
-- [ ] Every AC-12-n has a passing test in the STS with file › name and the tested commit, and the
+- [x] Built after F-10 and F-11 have merged. The score columns follow the merged F-11 data model. The ADMIN rows of TEST-12-04 run once F-09 has merged.
+- [x] F-12 uses `RequireRole` and `NoAccess` from F-09, and adds `Empty`, with component tests (TEST-UI-12).
+- [x] F-12 only **appends** `GET /api/summary` to the `perf:nfr08` endpoint list. TEST-10-07 is unchanged, and the Sprint 3 run measures the F-10 endpoints plus the summary. The export is a download, not a list endpoint, so it is not timed.
+- [x] Manual checks MAN-12-01 (phone-width table) and MAN-12-02 (fixed number of queries, query log printed once) recorded in the STS.
+- [x] No migration. `docs/system-sds.md` describes both endpoints, and the definitions table above.
+- [x] Every AC-12-n has a passing test in the STS with file › name and the tested commit, and the
       traceability rows for FR-17 and FR-18 are filled in.
-- [ ] The Sprint 1, F-08 and F-10 tests still pass unchanged.
+- [x] The Sprint 1, F-08 and F-10 tests still pass unchanged.
 - [ ] The PR is reviewed by Jakkarin, merged into the Sprint 3 staging branch, and the Issue moves to
       Done on board #8.

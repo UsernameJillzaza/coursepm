@@ -19,3 +19,8 @@ export function ErrorAlert({ message, onRetry }: { message: string; onRetry?: ()
     </div>
   )
 }
+
+// F-12: shared empty state (NFR-10), for a page with nothing to show at all.
+export function Empty({ message }: { message: string }) {
+  return <p className="text-body-secondary py-3">{message}</p>
+}
