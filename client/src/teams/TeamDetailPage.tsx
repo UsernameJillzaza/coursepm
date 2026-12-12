@@ -1,14 +1,20 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import { ErrorAlert, Loading } from '../components/States'
 import { useApi } from '../components/useApi'
 import type { Team } from './types'
 import MilestoneList from '../milestones/MilestoneList'
+import ExportCsvButton from './ExportCsvButton'
 
 // F-03 team detail: name, course, members, supervisors. The milestone list
-// is added here by F-04 (Issue #6); the Progress board link by F-10.
+// is added here by F-04 (Issue #6); the Progress board link by F-10; the
+// supervisor-only Export CSV button by F-12.
 export default function TeamDetailPage() {
   const { teamId } = useParams()
   const { data, error, loading, reload } = useApi<{ team: Team }>(`/teams/${teamId}`)
+  const { user } = useAuth()
+  const [exportError, setExportError] = useState<string | null>(null)
 
   if (loading) return <main className="container"><Loading /></main>
   if (error?.status === 404) {
@@ -33,10 +39,15 @@ export default function TeamDetailPage() {
       </nav>
       <div className="d-flex justify-content-between align-items-start gap-2">
         <h1 className="h4 mb-0">{team.name}</h1>
-        {/* F-10: everyone in scope may open the read-only board. */}
-        <Link className="btn btn-outline-primary btn-sm" to={`/teams/${team.id}/board`}>Progress board</Link>
+        <div className="d-flex flex-wrap gap-2">
+          {/* F-10: everyone in scope may open the read-only board. */}
+          <Link className="btn btn-outline-primary btn-sm" to={`/teams/${team.id}/board`}>Progress board</Link>
+          {/* F-12: supervisors only; the API still answers 403 to a student. */}
+          {user?.role === 'SUPERVISOR' && <ExportCsvButton teamId={team.id} onError={setExportError} />}
+        </div>
       </div>
       <p className="text-body-secondary">{team.courseCode}</p>
+      {exportError && <ErrorAlert message={exportError} />}
       <div className="row g-4">
         <section className="col-md-4">
           <h2 className="h6">Members</h2>

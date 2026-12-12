@@ -3,7 +3,7 @@ import path from 'node:path'
 import type { NextFunction, Request, Response } from 'express'
 import { AppError, sendError } from './http'
 import { prisma } from './db'
-import { authenticate } from './auth/middleware'
+import { authenticate, requireAuth } from './auth/middleware'
 import { authRouter } from './auth/routes'
 import { teamsRouter } from './teams/routes'
 import { milestonesRouter } from './milestones/routes'
@@ -12,6 +12,7 @@ import { feedbackRouter } from './feedback/routes'
 import { compareRouter } from './milestones/compare'
 import { adminRouter } from './admin/routes'
 import { scoresRouter } from './scores/routes'
+import { getSummary } from './summary/routes'
 
 // Last-resort error handler (Express 5 forwards rejected async handlers here).
 // NFR-07: details go to the server log only; the client gets the standard
@@ -61,6 +62,7 @@ export function createApp() {
   app.use('/api/milestones/:milestoneId/score', scoresRouter) // F-11
   app.use('/api/milestones', milestonesRouter) // F-04
   app.use('/api/admin', adminRouter) // F-09
+  app.get('/api/summary', requireAuth, getSummary) // F-12
 
   // Unknown API routes answer in the standard error shape, not Express's HTML page.
   app.use('/api', (_req, res) => {
